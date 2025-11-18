@@ -50,7 +50,13 @@ function advanced_search_tips_form_alter(&$form, \Drupal\Core\Form\FormStateInte
         $form['ajax']['recursive']['#default_value'] = TRUE;
       }
       if ($config->get("hide-include-sub-collections-checkbox") === 1) {
-        $form['ajax']['recursive']['#type'] = 'hidden';
+        // Hide the checkbox with CSS and wrapper attributes
+        $form['ajax']['recursive']['#attributes']['class'][] = 'visually-hidden';
+        $form['ajax']['recursive']['#attributes']['style'] = 'display: none !important; visibility: hidden;';
+        // Force the value when hiding and sub-collections are enabled
+        if ($config->get("enable-include-sub-collections") === 1) {
+          $form['ajax']['recursive']['#value'] = TRUE;
+        }
       }
       if (!empty($config->get("customize-include-sub-collections-label"))) {  
         $form['ajax']['recursive']['#title'] = $config->get("customize-include-sub-collections-label");
